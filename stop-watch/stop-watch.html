@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Watch</title>
+</head>
+<body>
+    <h1 id="time">0:0:0</h1>
+
+    <div>
+        <button onclick="start()">Start</button>
+        <button onclick="stop()">Stop</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+
+    <script>
+        let hours=0;
+        let minutes=0;
+        let seconds=0;
+        let interval;
+
+        function changeTime(){
+            document.getElementById("time").innerHTML=hours+":"+minutes+":"+seconds;
+        }
+
+        function start(){
+            if(!interval){
+                interval=setInterval(()=>{
+                    seconds++;
+                    if(seconds==60){
+                        seconds=0;
+                        minutes++;
+                        if(minutes==60){
+                            minutes=0;
+                            hours++;
+                        }
+                    }
+                    changeTime();
+                },1000);
+            }
+        }
+
+        function stop(){
+            clearInterval(interval);
+            interval=null;
+        }
+
+        function reset(){
+            stop();
+            hours=0;
+            minutes=0;
+            seconds=0;
+            changeTime();
+        }
+
+    </script>
+</body>
+</html>
